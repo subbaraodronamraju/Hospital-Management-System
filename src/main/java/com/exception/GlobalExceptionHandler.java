@@ -15,4 +15,11 @@ public class GlobalExceptionHandler {
     		   .status(HttpStatus.CONFLICT)
     		   .body(exception.getMessage());
 	}
+	
+	@ExceptionHandler(PatientNotFoundException.class)
+	public ResponseEntity<String> handlePatientNotFoundException(PatientNotFoundException exception) {
+		return ResponseEntity
+			   .status(HttpStatus.NOT_FOUND)
+			   .body(exception.getMessage());
+	}
 }
